@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShineMotivе — Professional Car Detailing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #EAF3DE;
+    --green-text: #27500A;
+    --green-mid: #3B6D11;
+    --black: #0e0e0e;
+    --white: #ffffff;
+    --off: #f5f5f2;
+    --gray: #888;
+    --border: rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-sm: 7px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 2.5rem;
+  }
+  .logo { display: flex; flex-direction: column; gap: 1px; }
+  .logo-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--black);
+  }
+  .logo-name span { color: var(--green); }
+  .logo-sub { font-size: 10px; letter-spacing: 0.2em; color: var(--gray); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px; color: var(--gray); text-decoration: none;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-btn {
+    background: var(--green); color: var(--white);
+    border: none; border-radius: var(--radius-sm);
+    padding: 9px 22px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.06em; cursor: pointer; transition: background 0.2s;
+  }
+  .nav-btn:hover { background: var(--green-dark); }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--black); border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 6rem 2.5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 40px,
+      rgba(29,158,117,0.04) 40px, rgba(29,158,117,0.04) 41px
+    );
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 700px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(29,158,117,0.15);
+    border: 1px solid rgba(29,158,117,0.3);
+    color: #5DCAA5;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 100px);
+    line-height: 0.95; letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--green); }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,0.6);
+    max-width: 420px; line-height: 1.7; margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn-green {
+    background: var(--green); color: var(--white);
+    border: none; border-radius: var(--radius-sm);
+    padding: 13px 32px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.06em; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-green:hover { background: var(--green-dark); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-sm);
+    padding: 13px 28px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+  .hero-phone {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2.5rem;
+  }
+  .hero-phone svg { width: 15px; height: 15px; stroke: var(--green); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+  .hero-phone a { color: #5DCAA5; text-decoration: none; font-weight: 500; }
+
+  /* STATS */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 1.8rem 1.5rem; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--green); letter-spacing: 0.04em; }
+  .stat-lbl { font-size: 11px; letter-spacing: 0.1em; color: var(--gray); text-transform: uppercase; margin-top: 2px; }
+
+  /* CONTACT BAR */
+  .contact-bar {
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+    padding: 0.9rem 2rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 300;
+  }
+  .contact-item svg { width: 15px; height: 15px; stroke: rgba(255,255,255,0.8); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+  .contact-item strong { color: var(--white); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; border-bottom: 1px solid var(--border); }
+  .sec-eyebrow {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--green); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 52px); letter-spacing: 0.04em; margin-bottom: 0.5rem; line-height: 1; }
+  .sec-sub { font-size: 15px; color: var(--gray); max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .svc-card {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .svc-card:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 4px 20px rgba(29,158,117,0.12); }
+  .svc-card.featured { background: var(--black); color: var(--white); border: 2px solid var(--green); }
+  .svc-card.featured .svc-desc { color: rgba(255,255,255,0.55); }
+  .svc-card.featured .inc-dot { background: var(--green); }
+  .svc-card.featured .inc-item { color: rgba(255,255,255,0.7); }
+  .svc-card.featured .price-rs { color: rgba(255,255,255,0.5); }
+  .svc-card.featured .price-num { color: #5DCAA5; }
+  .popular-pill {
+    display: inline-block;
+    background: var(--green); color: var(--white);
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px; margin-bottom: 10px;
+  }
+  .svc-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    background: var(--green-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .svc-card.featured .svc-icon { background: rgba(29,158,117,0.2); }
+  .svc-icon svg { width: 20px; height: 20px; stroke: var(--green-dark); fill: none; stroke-width: 1.5; }
+  .svc-card.featured .svc-icon svg { stroke: #5DCAA5; }
+  .svc-name { font-size: 15px; font-weight: 500; margin-bottom: 5px; }
+  .svc-desc { font-size: 12px; color: var(--gray); line-height: 1.5; margin-bottom: 12px; font-weight: 300; }
+  .inc-list { list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .inc-item { font-size: 12px; color: var(--gray); display: flex; align-items: center; gap: 7px; }
+  .inc-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .price-area { margin-top: auto; }
+  .price-rs { font-size: 11px; color: var(--gray); letter-spacing: 0.05em; }
+  .price-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.04em; color: var(--green); }
+
+  /* HOW IT WORKS */
+  #how { background: var(--off); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2.5rem; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: #C0DD97; line-height: 1; margin-bottom: 10px; }
+  .step-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+  /* BOOKING */
+  #booking { background: var(--white); }
+  .booking-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+  .book-perks { display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem; }
+  .perk { display: flex; align-items: flex-start; gap: 12px; }
+  .perk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 5px; }
+  .perk-text { font-size: 13px; color: var(--gray); line-height: 1.5; font-weight: 300; }
+  .perk-text strong { color: var(--black); font-weight: 500; }
+
+  .booking-form {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .form-heading { font-size: 16px; font-weight: 500; margin-bottom: 1.5rem; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .frow.one { grid-template-columns: 1fr; }
+  .fg { display: flex; flex-direction: column; gap: 5px; }
+  .fg label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); }
+  .fg input, .fg select, .fg textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    color: var(--black);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--green); }
+  .fg textarea { resize: vertical; min-height: 72px; }
+  .time-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+  .time-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .tslot {
+    padding: 8px 4px; text-align: center;
+    font-size: 12px; font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: var(--radius-sm);
+    cursor: pointer; color: var(--gray);
+    transition: all 0.15s;
+  }
+  .tslot:hover { border-color: var(--green); color: var(--black); }
+  .tslot.active { background: var(--green); border-color: var(--green); color: var(--white); font-weight: 500; }
+  .err-msg { font-size: 12px; color: #c0392b; margin-top: 6px; display: none; }
+  .submit-btn {
+    width: 100%; padding: 13px;
+    background: var(--green); color: var(--white);
+    border: none; border-radius: var(--radius-sm);
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.08em; cursor: pointer;
+    margin-top: 1rem; transition: background 0.2s;
+  }
+  .submit-btn:hover { background: var(--green-dark); }
+  .submit-btn:disabled { opacity: 0.45; cursor: default; }
+  .confirm-box {
+    display: none;
+    background: var(--green-light);
+    border: 1px solid #97C459;
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .confirm-icon { font-size: 28px; margin-bottom: 8px; }
+  .confirm-title { font-size: 15px; font-weight: 500; color: var(--green-text); margin-bottom: 5px; }
+  .confirm-sub { font-size: 13px; color: var(--green-mid); line-height: 1.5; font-weight: 300; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.5);
+    padding: 3rem 2.5rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1.5rem;
+  }
+  .footer-logo-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.08em; color: var(--white); }
+  .footer-logo-name span { color: var(--green); }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 5px; line-height: 1.6; font-weight: 300; }
+  .footer-col-title { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+  .footer-col p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 300; }
+  .footer-col a { color: rgba(255,255,255,0.4); text-decoration: none; display: block; font-size: 13px; line-height: 2; }
+  .footer-col a:hover { color: #5DCAA5; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0.9rem 1.2rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero { padding: 4rem 1.2rem 3.5rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+    .booking-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .frow { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-bar { gap: 1.2rem; flex-direction: column; align-items: flex-start; padding: 1rem 1.5rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-name">Shine<span>Motive</span></div>
+    <div class="logo-sub">Car detailing experts</div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#booking">Book now</a>
+    <a href="tel:03390070540">0339-0070540</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book now</button>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Professional car detailing</div>
+    <h1 class="hero-title">YOUR CAR<br>DESERVES TO<br><span>SHINE.</span></h1>
+    <p class="hero-sub">Premium car detailing at your doorstep — from a quick wash to a full luxury detail. Certified professionals, guaranteed results.</p>
+    <div class="hero-actions">
+      <button class="btn-green" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a service</button>
+      <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View packages</button>
+    </div>
+    <div class="hero-phone">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.87 19.79 19.79 0 01.21 1.24 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      Call us anytime: <a href="tel:03390070540">0339-0070540</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-lbl">Cars detailed</div></div>
+  <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">Customer rating</div></div>
+  <div class="stat-item"><div class="stat-num">3h</div><div class="stat-lbl">Avg. turnaround</div></div>
+  <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Satisfaction</div></div>
+</div>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.87 19.79 19.79 0 01.21 1.24 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+    <strong>0339-0070540</strong>
+  </div>
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Open 7 days &nbsp;·&nbsp; 8am – 8pm
+  </div>
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Home service — we come to you
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-eyebrow">Our packages</div>
+  <h2 class="sec-title">Pick your service</h2>
+  <p class="sec-sub">Every service is done by hand with professional-grade products. We come to your home.</p>
+  <div class="services-grid">
+
+    <div class="svc-card" onclick="selectSvc('Car wash — Rs 299')">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 8h18M5 8V5h14v3M3 14h18M5 14v3h14v-3"/></svg>
+      </div>
+      <div class="svc-name">Car wash</div>
+      <div class="svc-desc">Full exterior hand wash, tyre cleaning, mirror wipe-down and rinse.</div>
+      <div class="price-area">
+        <div class="price-rs">Starting from</div>
+        <div class="price-num">Rs 299</div>
+      </div>
+    </div>
+
+    <div class="svc-card" onclick="selectSvc('Car service — Rs 499')">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <div class="svc-name">Car service</div>
+      <div class="svc-desc">Full exterior wash plus engine bay clean, tyre shine, and full body inspection.</div>
+      <div class="price-area">
+        <div class="price-rs">Starting from</div>
+        <div class="price-num">Rs 499</div>
+      </div>
+    </div>
+
+    <div class="svc-card" onclick="selectSvc('Interior detail — Rs 999')">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      </div>
+      <div class="svc-name">Interior detail</div>
+      <div class="svc-desc">Complete interior refresh — every surface cleaned and protected.</div>
+      <ul class="inc-list">
+        <li class="inc-item"><div class="inc-dot"></div>Seat deep clean</li>
+        <li class="inc-item"><div class="inc-dot"></div>Mat cleaning</li>
+        <li class="inc-item"><div class="inc-dot"></div>Interior wax &amp; shine</li>
+      </ul>
+      <div class="price-area">
+        <div class="price-rs">Starting from</div>
+        <div class="price-num">Rs 999</div>
+      </div>
+    </div>
+
+    <div class="svc-card" onclick="selectSvc('Car compound — Rs 1,999')">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="svc-name">Car compound</div>
+      <div class="svc-desc">Paint correction with compound polish — removes swirls, scratches and oxidation.</div>
+      <div class="price-area">
+        <div class="price-rs">Starting from</div>
+        <div class="price-num">Rs 1,999</div>
+      </div>
+    </div>
+
+    <div class="svc-card featured" onclick="selectSvc('Complete car detail — Rs 3,999')">
+      <div class="popular-pill">Most popular</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="svc-name">Complete car detail</div>
+      <div class="svc-desc">The full premium treatment — every inch of your car restored and protected.</div>
+      <ul class="inc-list">
+        <li class="inc-item"><div class="inc-dot"></div>Full exterior wash</li>
+        <li class="inc-item"><div class="inc-dot"></div>Interior deep clean</li>
+        <li class="inc-item"><div class="inc-dot"></div>Seat &amp; mat cleaning</li>
+        <li class="inc-item"><div class="inc-dot"></div>Interior wax &amp; shine</li>
+        <li class="inc-item"><div class="inc-dot"></div>Compound polish</li>
+      </ul>
+      <div class="price-area">
+        <div class="price-rs">Starting from</div>
+        <div class="price-num">Rs 3,999</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="sec-eyebrow">The process</div>
+  <h2 class="sec-title">How it works</h2>
+  <p class="sec-sub">Simple, transparent, and designed around your schedule.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Book online</div>
+      <div class="step-desc">Pick your service, choose your date and time, and fill in your details below. Takes 60 seconds.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">We confirm</div>
+      <div class="step-desc">Our team calls you within 1 hour to confirm your appointment and answer any questions.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">We come to you</div>
+      <div class="step-desc">Our certified detailers arrive at your home at the scheduled time with all equipment.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Enjoy the shine</div>
+      <div class="step-desc">Your car is returned spotless. Pay on completion only — no hidden charges ever.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-layout">
+    <div class="book-left">
+      <div class="sec-eyebrow">Reserve your slot</div>
+      <h2 class="sec-title">Book a service</h2>
+      <p class="sec-sub">Fill in your details and we'll confirm within 1 hour. Our team will come directly to your address.</p>
+      <div class="book-perks">
+        <div class="perk"><div class="perk-dot"></div><div class="perk-text"><strong>Home service</strong> — we bring everything to you</div></div>
+        <div class="perk"><div class="perk-dot"></div><div class="perk-text"><strong>Pay on completion</strong> — no upfront payment</div></div>
+        <div class="perk"><div class="perk-dot"></div><div class="perk-text"><strong>Confirmed within 1 hour</strong> of your booking</div></div>
+        <div class="perk"><div class="perk-dot"></div><div class="perk-text"><strong>Open 7 days</strong> — 8am to 8pm</div></div>
+        <div class="perk"><div class="perk-dot"></div><div class="perk-text">Call us directly: <strong><a href="tel:03390070540" style="color:var(--green);text-decoration:none">0339-0070540</a></strong></div></div>
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <div class="form-heading">Your booking details</div>
+
+      <div class="frow">
+        <div class="fg"><label>Full name *</label><input type="text" id="f-name" placeholder="Muhammad Ali" /></div>
+        <div class="fg"><label>Phone number *</label><input type="tel" id="f-phone" placeholder="0300-0000000" /></div>
+      </div>
+      <div class="frow one">
+        <div class="fg"><label>Home address *</label><input type="text" id="f-addr" placeholder="House no., street, area, city" /></div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Service *</label>
+          <select id="f-service">
+            <option value="">Select a service</option>
+            <option value="Car wash — Rs 299">Car wash — Rs 299</option>
+            <option value="Car service — Rs 499">Car service — Rs 499</option>
+            <option value="Interior detail — Rs 999">Interior detail — Rs 999</option>
+            <option value="Car compound — Rs 1,999">Car compound — Rs 1,999</option>
+            <option value="Complete car detail — Rs 3,999">Complete car detail — Rs 3,999</option>
+          </select>
+        </div>
+        <div class="fg"><label>Date *</label><input type="date" id="f-date" /></div>
+      </div>
+
+      <div class="time-label">Preferred time *</div>
+      <div class="time-slots" id="time-slots">
+        <div class="tslot" onclick="pickTime(this)">8:00 am</div>
+        <div class="tslot" onclick="pickTime(this)">10:00 am</div>
+        <div class="tslot" onclick="pickTime(this)">12:00 pm</div>
+        <div class="tslot" onclick="pickTime(this)">2:00 pm</div>
+        <div class="tslot" onclick="pickTime(this)">4:00 pm</div>
+        <div class="tslot" onclick="pickTime(this)">6:00 pm</div>
+      </div>
+
+      <div class="frow one">
+        <div class="fg"><label>Car model (optional)</label><input type="text" id="f-car" placeholder="e.g. Toyota Corolla 2020" /></div>
+      </div>
+
+      <div class="err-msg" id="err-msg">Please fill in all required fields and select a time slot.</div>
+      <button class="submit-btn" id="submit-btn" onclick="submitBooking()">Confirm booking</button>
+
+      <div class="confirm-box" id="confirm-box">
+        <div class="confirm-icon">✓</div>
+        <div class="confirm-title">Booking received!</div>
+        <div class="confirm-sub" id="confirm-sub">Thank you! We will call you to confirm your appointment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-name">Shine<span>Motive</span></div>
+      <div class="footer-tagline">Professional car detailing at your doorstep.<br>Certified experts. Guaranteed results.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Services</div>
+      <a href="#services">Car wash — Rs 299</a>
+      <a href="#services">Car service — Rs 499</a>
+      <a href="#services">Interior detail — Rs 999</a>
+      <a href="#services">Car compound — Rs 1,999</a>
+      <a href="#services">Complete detail — Rs 3,999</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <p><a href="tel:03390070540">0339-0070540</a></p>
+      <p style="margin-top:8px">Open 7 days a week<br>8:00 am – 8:00 pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 ShineMotivе. All rights reserved.</div>
+    <div class="footer-copy">Professional car detailing services</div>
+  </div>
+</footer>
+
+<script>
+  var selectedTime = '';
+
+function pickTime(el) {
+  document.querySelectorAll('.tslot').forEach(function(t) {
+    t.classList.remove('active');
+  });
+  el.classList.add('active');
+  selectedTime = el.textContent.trim();
+}
+
+function selectSvc(name) {
+  var sel = document.getElementById('f-service');
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === name) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitBooking() {
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var addr = document.getElementById('f-addr').value.trim();
+  var service = document.getElementById('f-service').value;
+  var date = document.getElementById('f-date').value;
+  var car = document.getElementById('f-car').value.trim();
+
+  var err = document.getElementById('err-msg');
+
+  if (!name || !phone || !addr || !service || !date || !selectedTime) {
+    err.style.display = 'block';
+    return;
+  }
+
+  err.style.display = 'none';
+
+  var d = new Date(date);
+  var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  var dStr = d.toLocaleDateString('en-PK', options);
+
+  // WhatsApp Message
+  var message =
+    "🚗 *New Booking - ShineMotive* 🚗\n\n" +
+    "👤 Name: " + name + "\n" +
+    "📞 Phone: " + phone + "\n" +
+    "📍 Address: " + addr + "\n" +
+    "🚘 Car: " + (car || "Not provided") + "\n\n" +
+    "🧼 Service: " + service + "\n" +
+    "📅 Date: " + dStr + "\n" +
+    "⏰ Time: " + selectedTime;
+
+  var whatsappURL = "https://wa.me/923390070540?text=" + encodeURIComponent(message);
+
+  // Open WhatsApp
+  window.open(whatsappURL, '_blank');
+
+  // Show confirmation
+  var sub = document.getElementById('confirm-sub');
+  sub.textContent = "Booking ready! Please send the WhatsApp message to confirm.";
+
+  document.getElementById('confirm-box').style.display = 'block';
+  document.getElementById('submit-btn').disabled = true;
+}
+
+function toggleMenu() {
+  var links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText =
+      'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:white;padding:1.5rem 2rem;gap:1.2rem;border-bottom:1px solid rgba(0,0,0,0.08);z-index:99';
+  }
+}
+
+// Disable past dates
+var today = new Date().toISOString().split('T')[0];
+document.getElementById('f-date').min = today;
+</script>   
+   function pickTime(el) {
+    document.querySelectorAll('.tslot').forEach(function(t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    selectedTime = el.textContent.trim();
+  }
+
+  function selectSvc(name) {
+    var sel = document.getElementById('f-service');
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === name) { sel.selectedIndex = i; break; }
+    }
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitBooking() {
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var addr = document.getElementById('f-addr').value.trim();
+    var service = document.getElementById('f-service').value;
+    var date = document.getElementById('f-date').value;
+    var err = document.getElementById('err-msg');
+
+    if (!name || !phone || !addr || !service || !date || !selectedTime) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    var sub = document.getElementById('confirm-sub');
+    var d = new Date(date);
+    var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    var dStr = d.toLocaleDateString('en-PK', options);
+    sub.textContent = 'Thank you, ' + name + '! Your booking for ' + service + ' on ' + dStr + ' at ' + selectedTime + ' has been received. We will call ' + phone + ' within 1 hour to confirm and arrive at your address.';
+
+    document.getElementById('confirm-box').style.display = 'block';
+    document.getElementById('submit-btn').disabled = true;
+  }
+
+  function toggleMenu() {
+    var links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:white;padding:1.5rem 2rem;gap:1.2rem;border-bottom:1px solid rgba(0,0,0,0.08);z-index:99';
+    }
+  }
+
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').min = today;
+</script>
+</body>
+</html>
